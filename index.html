@@ -1,23 +1,29 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kit Do Elogio ao Pix — Transforme elogios em pedidos reais no Pix</title>
+  <title>Kit Do Elogio ao Pix — Arte &amp; Poesia que Vendem</title>
 
-  <!-- Fonte Lora para estética editorial em fundo preto e letras brancas -->
+  <!-- Fonte Lora (estilo editorial inspirado no Brecha) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap"
+    rel="stylesheet"
+  />
 
-  <!-- Tailwind CSS -->
+  <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Configuração de tipografia Lora e paleta editorial escura -->
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            lora: ['"Lora"', 'Georgia', 'serif'],
+            serif: ['Lora', 'Georgia', 'serif'],
+            sans: ['Lora', 'Georgia', 'serif'],
           },
           colors: {
             papel: '#080808',
@@ -28,156 +34,104 @@
             grafite: '#B3B3B3',
             linha: '#2B2B2B',
             destaque: '#FFFFFF',
+            brechaAzul: '#3B82F6',
+            brechaAzulEscuro: '#2563EB',
           },
           boxShadow: {
-            cartao: '0 10px 30px -12px rgba(0, 0, 0, 0.75)',
-            suave: '0 4px 18px -6px rgba(0, 0, 0, 0.6)',
-          }
-        }
-      }
+            editorial: '0 20px 50px -24px rgba(0, 0, 0, 0.85)',
+            cartao: '0 10px 30px -18px rgba(0, 0, 0, 0.75)',
+          },
+        },
+      },
     };
   </script>
-
-  <style>
-    body {
-      font-family: 'Lora', Georgia, serif;
-      background-color: #080808;
-      color: #FFFFFF;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* Acordeão suave para as perguntas frequentes */
-    .faq-content {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 0.28s ease;
-    }
-    .faq-item[data-open="true"] .faq-content {
-      grid-template-rows: 1fr;
-    }
-    .faq-inner {
-      overflow: hidden;
-    }
-    .faq-icone {
-      transition: transform 0.25s ease, background-color 0.2s ease, color 0.2s ease;
-    }
-    .faq-item[data-open="true"] .faq-icone {
-      transform: rotate(180deg);
-      background-color: #FFFFFF;
-      color: #080808;
-    }
-
-    /* Estilização customizada do slider em tema escuro */
-    input[type="range"].simulador-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 6px;
-      background: #2B2B2B;
-      border-radius: 999px;
-      outline: none;
-    }
-    input[type="range"].simulador-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: #FFFFFF;
-      border: 3px solid #080808;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
-      cursor: pointer;
-    }
-    input[type="range"].simulador-slider::-moz-range-thumb {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: #FFFFFF;
-      border: 3px solid #080808;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
-      cursor: pointer;
-    }
-  </style>
 </head>
-<body class="bg-papel text-tinta selection:bg-white selection:text-papel">
-
-  <!-- Cabeçalho Editorial Fixo -->
+<body class="bg-papel text-tinta font-serif antialiased selection:bg-brechaAzul selection:text-white overflow-x-hidden">
+  <!-- Barra superior editorial minimalista -->
   <header class="sticky top-0 z-40 bg-papel/90 backdrop-blur-md border-b border-linha">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <a href="#topo" class="text-base sm:text-lg font-semibold tracking-tight text-tinta truncate">
-        Kit Do Elogio ao Pix
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
+      <a href="#topo" class="flex items-center gap-2.5 group">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-tinta text-papel text-sm font-semibold tracking-tight">
+          K.
+        </span>
+        <span class="text-base sm:text-lg font-medium tracking-tight text-tinta">
+          Kit Do Elogio ao Pix
+        </span>
       </a>
-      <nav class="hidden md:flex items-center gap-6 text-sm text-carvao">
-        <a href="#bloqueios" class="hover:text-tinta transition-colors">Bloqueios</a>
-        <a href="#sistema" class="hover:text-tinta transition-colors">Como funciona</a>
-        <a href="#simulador" class="hover:text-tinta transition-colors">Simulador</a>
-        <a href="#faq" class="hover:text-tinta transition-colors">Dúvidas</a>
-      </nav>
-      <a
-        href="#oferta"
-        class="px-4 py-2 rounded-xl bg-white text-papel text-xs sm:text-sm font-semibold hover:bg-carvao transition-colors shrink-0"
-      >
-        R$ 60,00
-      </a>
+
+      <div class="flex items-center gap-3 sm:gap-5">
+        <a
+          href="#como-funciona"
+          class="hidden sm:inline-block text-sm text-grafite hover:text-tinta transition-colors"
+        >
+          Como funciona
+        </a>
+        <a
+          href="#duvidas"
+          class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-creme hover:bg-areia text-tinta border border-linha text-xs sm:text-sm font-medium transition-colors"
+        >
+          Dúvidas frequentes
+        </a>
+      </div>
     </div>
   </header>
 
   <main id="topo">
-    <!-- Hero / Promessa Principal -->
-    <section class="pt-14 pb-16 sm:pt-20 sm:pb-24 px-4 sm:px-6 border-b border-linha">
+    <!-- HERO: Promessa, Subtítulo, Botões e Prova de Segurança -->
+    <section class="pt-12 pb-16 sm:pt-20 sm:pb-24 px-4 sm:px-6 border-b border-linha">
       <div class="max-w-3xl mx-auto text-center">
-        <p class="inline-block text-xs sm:text-sm uppercase tracking-[0.14em] text-grafite border border-linha bg-creme px-4 py-1.5 rounded-full mb-6">
-          Para quem cria arte ou poesia de verdade
-        </p>
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-creme border border-linha text-xs sm:text-sm text-carvao mb-7">
+          <span class="w-1.5 h-1.5 rounded-full bg-brechaAzul"></span>
+          <span>Para Poetas, Artistas e Criadores independentes.</span>
+        </div>
 
         <h1 class="text-3xl sm:text-5xl lg:text-[3.25rem] font-semibold text-tinta leading-[1.16] tracking-tight mb-6">
-          Transforme elogios de “que lindo!” em pedidos reais no Pix — sem parecer vendedor chato.
+          Transforme elogios de <span class="text-brechaAzul">“que lindo!”</span> em pedidos reais no Pix — sem parecer vendedor chato.
         </h1>
 
         <p class="text-base sm:text-xl text-carvao leading-relaxed max-w-2xl mx-auto mb-9">
           Um guia prático com formatos de produto rápido, ganchos de postagem e mensagens prontas de Direct para quem cria arte ou poesia de verdade, mas trava na hora de transformar curtidas em vendas.
         </p>
 
+        <!-- Botões de Ação Principais -->
         <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 mb-7">
           <button
             type="button"
             onclick="abrirCheckout('Kit Do Elogio ao Pix', 'R$ 60,00')"
-            class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-white hover:bg-carvao text-papel font-semibold text-base shadow-cartao transition-all cursor-pointer"
+            class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-brechaAzul hover:bg-brechaAzulEscuro text-white font-semibold text-base shadow-cartao transition-all cursor-pointer"
           >
             Quero destravar minhas vendas por R$60,00
           </button>
 
           <a
-            href="#sistema"
-            class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-creme hover:bg-areia text-tinta border border-linha font-medium text-base transition-colors"
+            href="#como-funciona"
+            class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-creme hover:bg-areia text-tinta border border-linha font-medium text-base transition-colors"
           >
             Veja como funciona
           </a>
         </div>
 
-        <p class="text-xs sm:text-sm text-grafite flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1">
-          <span>Acesso imediato</span>
-          <span aria-hidden="true">•</span>
-          <span>Aplicável mesmo com perfil pequeno</span>
-          <span aria-hidden="true">•</span>
-          <span>Garantia incondicional de 7 dias</span>
+        <!-- Micro-garantias -->
+        <p class="text-xs sm:text-sm text-grafite tracking-wide">
+          Acesso imediato • Aplicável mesmo com perfil pequeno • Garantia incondicional de 7 dias
         </p>
       </div>
     </section>
 
-    <!-- Seção dos Três Bloqueios -->
-    <section id="bloqueios" class="py-16 sm:py-24 px-4 sm:px-6 border-b border-linha bg-creme/50">
+    <!-- SEÇÃO: OS TRÊS BLOQUEIOS -->
+    <section class="py-16 sm:py-24 px-4 sm:px-6 border-b border-linha bg-creme/50">
       <div class="max-w-5xl mx-auto">
-        <div class="max-w-2xl mx-auto text-center mb-12 sm:mb-14">
-          <p class="text-xs sm:text-sm uppercase tracking-[0.12em] text-grafite mb-3">
-            O diagnóstico real
+        <div class="max-w-2xl mx-auto text-center mb-12 sm:mb-16">
+          <p class="text-xs uppercase tracking-[0.18em] text-grafite mb-3">
+            Diagnóstico sincero
           </p>
-          <h2 class="text-2xl sm:text-4xl font-semibold text-tinta leading-tight">
+          <h2 class="text-2xl sm:text-4xl font-semibold text-tinta leading-snug">
             Se você cria arte ou poesia, provavelmente trava aqui: Três bloqueios que impedem obras incríveis de virarem renda.
           </h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Bloqueio 1 -->
           <article class="bg-creme border border-linha rounded-2xl p-6 sm:p-7 shadow-cartao flex flex-col">
             <span class="text-xs font-semibold uppercase tracking-wider text-grafite mb-3">
               Bloqueio 01
@@ -186,10 +140,11 @@
               Muito elogio e zero vendas
             </h3>
             <p class="text-sm sm:text-base text-carvao leading-relaxed">
-              As pessoas curtem, salvam e comentam “que lindo!”, mas quando você abre encomenda ou divulga um trabalho, ninguém pergunta o preço nem compra.
+              As pessoas curtem, salvam e comentam <span class="text-brechaAzul font-medium">“que lindo!”</span>, mas quando você abre encomenda ou divulga um trabalho, ninguém pergunta o preço nem compra.
             </p>
           </article>
 
+          <!-- Bloqueio 2 -->
           <article class="bg-creme border border-linha rounded-2xl p-6 sm:p-7 shadow-cartao flex flex-col">
             <span class="text-xs font-semibold uppercase tracking-wider text-grafite mb-3">
               Bloqueio 02
@@ -202,6 +157,7 @@
             </p>
           </article>
 
+          <!-- Bloqueio 3 -->
           <article class="bg-creme border border-linha rounded-2xl p-6 sm:p-7 shadow-cartao flex flex-col">
             <span class="text-xs font-semibold uppercase tracking-wider text-grafite mb-3">
               Bloqueio 03
@@ -217,135 +173,150 @@
       </div>
     </section>
 
-    <!-- O Sistema Kit Do Elogio ao Pix (3 Passos) -->
-    <section id="sistema" class="py-16 sm:py-24 px-4 sm:px-6 border-b border-linha">
-      <div class="max-w-5xl mx-auto">
-        <div class="max-w-2xl mx-auto text-center mb-12 sm:mb-14">
-          <p class="text-xs sm:text-sm uppercase tracking-[0.12em] text-grafite mb-3">
-            O Sistema Kit Do Elogio ao Pix
+    <!-- SEÇÃO: O SISTEMA KIT DO ELOGIO AO PIX (3 PASSOS) -->
+    <section id="como-funciona" class="py-16 sm:py-24 px-4 sm:px-6 border-b border-linha">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+          <p class="text-xs uppercase tracking-[0.18em] text-grafite mb-3">
+            Método passo a passo
           </p>
-          <h2 class="text-2xl sm:text-4xl font-semibold text-tinta leading-tight">
-            Uma rotina simples em 3 passos para vender todos os dias
+          <h2 class="text-2xl sm:text-4xl font-semibold text-tinta mb-3">
+            O Sistema Kit Do Elogio ao Pix
           </h2>
+          <p class="text-base sm:text-lg text-carvao">
+            Uma rotina simples em 3 passos para vender todos os dias
+          </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="space-y-6">
           <!-- Passo 1 -->
-          <div class="bg-creme border border-linha rounded-2xl p-6 sm:p-7 shadow-cartao">
-            <div class="w-10 h-10 rounded-full bg-areia border border-linha text-tinta font-semibold text-base flex items-center justify-center mb-5">
+          <div class="bg-creme border border-linha rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row gap-5 sm:gap-7 items-start">
+            <div class="w-11 h-11 rounded-2xl bg-tinta text-papel flex items-center justify-center text-lg font-semibold shrink-0">
               1
             </div>
-            <h3 class="text-xl font-semibold text-tinta mb-3">
-              Empacotamento em 1 hora
-            </h3>
-            <p class="text-sm sm:text-base text-carvao leading-relaxed">
-              Transforme poemas e artes que já existem em 4 formatos de giro rápido: poema/arte personalizada para presente, pôster digital imprimível, livreto/zine em PDF e kit afetivo.
-            </p>
+            <div>
+              <h3 class="text-xl sm:text-2xl font-semibold text-tinta mb-2.5">
+                Empacotamento em 1 hora
+              </h3>
+              <p class="text-sm sm:text-base text-carvao leading-relaxed">
+                Transforme poemas e artes que já existem em 4 formatos de giro rápido: poema/arte personalizada para presente, pôster digital imprimível, livreto/zine em PDF e kit afetivo.
+              </p>
+            </div>
           </div>
 
           <!-- Passo 2 -->
-          <div class="bg-creme border border-linha rounded-2xl p-6 sm:p-7 shadow-cartao">
-            <div class="w-10 h-10 rounded-full bg-areia border border-linha text-tinta font-semibold text-base flex items-center justify-center mb-5">
+          <div class="bg-creme border border-linha rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row gap-5 sm:gap-7 items-start">
+            <div class="w-11 h-11 rounded-2xl bg-tinta text-papel flex items-center justify-center text-lg font-semibold shrink-0">
               2
             </div>
-            <h3 class="text-xl font-semibold text-tinta mb-3">
-              Posts que filtram compradores
-            </h3>
-            <p class="text-sm sm:text-base text-carvao leading-relaxed">
-              Em vez de postar no vácuo, use 10 modelos de legenda e história por trás da obra que atraem quem quer presentear, decorar ou se identificar — não só outros artistas.
-            </p>
+            <div>
+              <h3 class="text-xl sm:text-2xl font-semibold text-tinta mb-2.5">
+                Posts que filtram compradores
+              </h3>
+              <p class="text-sm sm:text-base text-carvao leading-relaxed">
+                Em vez de postar no vácuo, use 10 modelos de legenda e história por trás da obra que atraem quem quer presentear, decorar ou se identificar — não só outros artistas.
+              </p>
+            </div>
           </div>
 
           <!-- Passo 3 -->
-          <div class="bg-creme border border-linha rounded-2xl p-6 sm:p-7 shadow-cartao">
-            <div class="w-10 h-10 rounded-full bg-areia border border-linha text-tinta font-semibold text-base flex items-center justify-center mb-5">
+          <div class="bg-creme border border-linha rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row gap-5 sm:gap-7 items-start">
+            <div class="w-11 h-11 rounded-2xl bg-tinta text-papel flex items-center justify-center text-lg font-semibold shrink-0">
               3
             </div>
-            <h3 class="text-xl font-semibold text-tinta mb-3">
-              Direct humano sem pressão
-            </h3>
-            <p class="text-sm sm:text-base text-carvao leading-relaxed">
-              Roteiros leves de 3 mensagens para puxar assunto com quem curtiu ou comentou, descobrir a ocasião da pessoa e apresentar a sua obra como solução natural.
-            </p>
+            <div>
+              <h3 class="text-xl sm:text-2xl font-semibold text-tinta mb-2.5">
+                Direct humano sem pressão
+              </h3>
+              <p class="text-sm sm:text-base text-carvao leading-relaxed">
+                Roteiros leves de 3 mensagens para puxar assunto com quem curtiu ou comentou, descobrir a ocasião da pessoa e apresentar a sua obra como solução natural.
+              </p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- O que você recebe imediatamente -->
-    <section id="entregaveis" class="py-16 sm:py-24 px-4 sm:px-6 border-b border-linha bg-creme/50">
+    <!-- SEÇÃO: O QUE VOCÊ RECEBE IMEDIATAMENTE -->
+    <section class="py-16 sm:py-24 px-4 sm:px-6 border-b border-linha bg-creme/50">
       <div class="max-w-4xl mx-auto">
-        <div class="text-center mb-10 sm:mb-12">
-          <p class="text-xs sm:text-sm uppercase tracking-[0.12em] text-grafite mb-3">
-            Conteúdo prático em PDF
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <p class="text-xs uppercase tracking-[0.18em] text-grafite mb-3">
+            Conteúdo do guia
           </p>
-          <h2 class="text-2xl sm:text-4xl font-semibold text-tinta leading-tight">
+          <h2 class="text-2xl sm:text-4xl font-semibold text-tinta">
             O que você recebe imediatamente
           </h2>
         </div>
 
-        <div class="space-y-4">
-          <div class="bg-creme border border-linha rounded-2xl p-5 sm:p-6 shadow-suave flex items-start gap-4">
-            <span class="w-7 h-7 rounded-full bg-areia border border-linha text-tinta flex items-center justify-center text-sm font-bold shrink-0 mt-0.5">
-              ✓
-            </span>
-            <p class="text-sm sm:text-base text-carvao leading-relaxed">
-              <strong class="text-tinta font-semibold">Mapa dos 4 Produtos Rápidos:</strong> como transformar poemas e artes soltas em ofertas de R$ 29 a R$ 147 em uma tarde.
-            </p>
-          </div>
+        <div class="bg-creme border border-linha rounded-3xl p-6 sm:p-10 shadow-editorial">
+          <ul class="space-y-5">
+            <li class="flex items-start gap-4 pb-5 border-b border-linha">
+              <span class="w-7 h-7 rounded-full bg-areia border border-linha text-tinta flex items-center justify-center text-sm font-semibold shrink-0 mt-0.5">
+                ✓
+              </span>
+              <p class="text-base sm:text-lg text-carvao leading-relaxed">
+                <strong class="font-semibold text-tinta">Mapa dos 4 Produtos Rápidos:</strong> como transformar poemas e artes soltas em ofertas de R$ 29 a R$ 147 em uma tarde.
+              </p>
+            </li>
 
-          <div class="bg-creme border border-linha rounded-2xl p-5 sm:p-6 shadow-suave flex items-start gap-4">
-            <span class="w-7 h-7 rounded-full bg-areia border border-linha text-tinta flex items-center justify-center text-sm font-bold shrink-0 mt-0.5">
-              ✓
-            </span>
-            <p class="text-sm sm:text-base text-carvao leading-relaxed">
-              <strong class="text-tinta font-semibold">12 Scripts de Direct Anti-Bloqueio:</strong> aberturas naturais para responder curtidas, comentários e enquetes sem parecer robô.
-            </p>
-          </div>
+            <li class="flex items-start gap-4 pb-5 border-b border-linha">
+              <span class="w-7 h-7 rounded-full bg-areia border border-linha text-tinta flex items-center justify-center text-sm font-semibold shrink-0 mt-0.5">
+                ✓
+              </span>
+              <p class="text-base sm:text-lg text-carvao leading-relaxed">
+                <strong class="font-semibold text-tinta">12 Scripts de Direct Anti-Bloqueio:</strong> aberturas naturais para responder curtidas, comentários e enquetes sem parecer robô.
+              </p>
+            </li>
 
-          <div class="bg-creme border border-linha rounded-2xl p-5 sm:p-6 shadow-suave flex items-start gap-4">
-            <span class="w-7 h-7 rounded-full bg-areia border border-linha text-tinta flex items-center justify-center text-sm font-bold shrink-0 mt-0.5">
-              ✓
-            </span>
-            <p class="text-sm sm:text-base text-carvao leading-relaxed">
-              <strong class="text-tinta font-semibold">10 Ganchos de Conteúdo Comprador:</strong> ideias prontas de Reels e Stories com contexto emocional de venda.
-            </p>
-          </div>
+            <li class="flex items-start gap-4 pb-5 border-b border-linha">
+              <span class="w-7 h-7 rounded-full bg-areia border border-linha text-tinta flex items-center justify-center text-sm font-semibold shrink-0 mt-0.5">
+                ✓
+              </span>
+              <p class="text-base sm:text-lg text-carvao leading-relaxed">
+                <strong class="font-semibold text-tinta">10 Ganchos de Conteúdo Comprador:</strong> ideias prontas de Reels e Stories com contexto emocional de venda.
+              </p>
+            </li>
 
-          <div class="bg-creme border border-linha rounded-2xl p-5 sm:p-6 shadow-suave flex items-start gap-4">
-            <span class="w-7 h-7 rounded-full bg-areia border border-linha text-tinta flex items-center justify-center text-sm font-bold shrink-0 mt-0.5">
-              ✓
-            </span>
-            <p class="text-sm sm:text-base text-carvao leading-relaxed">
-              <strong class="text-tinta font-semibold">Tabela de Precificação sem Culpa:</strong> fórmula direta para cobrar o valor justo e responder “tá caro” com elegância.
-            </p>
-          </div>
+            <li class="flex items-start gap-4">
+              <span class="w-7 h-7 rounded-full bg-areia border border-linha text-tinta flex items-center justify-center text-sm font-semibold shrink-0 mt-0.5">
+                ✓
+              </span>
+              <p class="text-base sm:text-lg text-carvao leading-relaxed">
+                <strong class="font-semibold text-tinta">Tabela de Precificação sem Culpa:</strong> fórmula direta para cobrar o valor justo e responder “tá caro” com elegância.
+              </p>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- Simulador Mensal -->
-    <section id="simulador" class="py-16 sm:py-24 px-4 sm:px-6 border-b border-linha">
-      <div class="max-w-3xl mx-auto">
-        <div class="text-center mb-10">
-          <p class="text-xs sm:text-sm uppercase tracking-[0.12em] text-grafite mb-3">
+    <!-- SEÇÃO: SIMULADOR INTERATIVO DE GANHOS -->
+    <section class="py-16 sm:py-24 px-4 sm:px-6 border-b border-linha">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+          <p class="text-xs uppercase tracking-[0.18em] text-grafite mb-3">
             Projeção realista
           </p>
-          <h2 class="text-2xl sm:text-4xl font-semibold text-tinta leading-tight mb-3">
+          <h2 class="text-2xl sm:text-4xl font-semibold text-tinta mb-3">
             Simulador: quanto isso gera por mês?
           </h2>
-          <p class="text-sm sm:text-base text-carvao">
+          <p class="text-base sm:text-lg text-carvao">
             Ajuste quantas vendas por semana você quer fechar usando a rotina de abordagens:
           </p>
         </div>
 
-        <div class="bg-creme border border-linha rounded-2xl p-6 sm:p-8 shadow-cartao">
-          <div class="mb-7">
-            <div class="flex items-center justify-between gap-4 mb-3">
-              <label for="vendasSemanaRange" class="text-sm sm:text-base font-medium text-tinta">
+        <div class="bg-creme border border-linha rounded-3xl p-6 sm:p-10 shadow-editorial">
+          <!-- Controle Deslizante -->
+          <div class="mb-8">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <label for="vendasSemanaRange" class="text-base sm:text-lg font-medium text-tinta">
                 Vendas por semana
               </label>
-              <span id="vendasSemanaLabel" class="text-base sm:text-lg font-semibold text-tinta bg-areia border border-linha px-3.5 py-1 rounded-xl">
+              <span
+                id="vendasSemanaTexto"
+                class="inline-flex items-center px-3.5 py-1 rounded-full bg-tinta text-papel text-sm sm:text-base font-semibold"
+              >
                 5 vendas/semana
               </span>
             </div>
@@ -354,98 +325,128 @@
               id="vendasSemanaRange"
               type="range"
               min="1"
-              max="20"
+              max="25"
               value="5"
-              step="1"
-              class="simulador-slider"
+              class="w-full h-2.5 bg-areia rounded-lg appearance-none cursor-pointer accent-white"
             />
             <div class="flex justify-between text-xs text-grafite mt-2">
-              <span>1 venda/sem</span>
-              <span>5 vendas/sem</span>
-              <span>10 vendas/sem</span>
-              <span>20 vendas/sem</span>
+              <span>1 venda/sem.</span>
+              <span>10 vendas/sem.</span>
+              <span>25 vendas/sem.</span>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-            <div class="bg-areia border border-linha rounded-2xl p-5">
-              <p class="text-xs uppercase tracking-wider text-grafite mb-1">
+          <!-- Cards de Resultado -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 mb-6">
+            <div class="bg-papel border border-linha rounded-2xl p-5 sm:p-6">
+              <span class="block text-xs uppercase tracking-wider text-grafite mb-1.5">
                 Ticket médio
-              </p>
-              <p id="ticketMedioValor" class="text-2xl sm:text-3xl font-semibold text-tinta">
-                R$ 67,00
-              </p>
+              </span>
+              <div class="flex items-baseline gap-2">
+                <span id="ticketMedioValor" class="text-2xl sm:text-3xl font-semibold text-tinta">
+                  R$ 67,00
+                </span>
+              </div>
+              <div class="mt-3 flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  data-ticket="47"
+                  class="ticket-btn px-2.5 py-1 rounded-lg text-xs border border-linha bg-creme text-carvao hover:bg-areia transition-colors cursor-pointer"
+                >
+                  R$ 47
+                </button>
+                <button
+                  type="button"
+                  data-ticket="67"
+                  class="ticket-btn px-2.5 py-1 rounded-lg text-xs border border-tinta bg-tinta text-papel font-semibold transition-colors cursor-pointer"
+                >
+                  R$ 67
+                </button>
+                <button
+                  type="button"
+                  data-ticket="97"
+                  class="ticket-btn px-2.5 py-1 rounded-lg text-xs border border-linha bg-creme text-carvao hover:bg-areia transition-colors cursor-pointer"
+                >
+                  R$ 97
+                </button>
+                <button
+                  type="button"
+                  data-ticket="147"
+                  class="ticket-btn px-2.5 py-1 rounded-lg text-xs border border-linha bg-creme text-carvao hover:bg-areia transition-colors cursor-pointer"
+                >
+                  R$ 147
+                </button>
+              </div>
             </div>
 
-            <div class="bg-areia border border-linha rounded-2xl p-5">
-              <p class="text-xs uppercase tracking-wider text-grafite mb-1">
+            <div class="bg-areia border border-linha rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+              <span class="block text-xs uppercase tracking-wider text-grafite mb-1.5">
                 Potencial mensal (4 sem.)
-              </p>
-              <p id="potencialMensalValor" class="text-2xl sm:text-3xl font-semibold text-tinta">
+              </span>
+              <p id="potencialMensalValor" class="text-3xl sm:text-4xl font-semibold text-tinta tracking-tight">
                 R$ 1.340,00
               </p>
+              <span class="text-xs text-grafite mt-2">
+                Projeção para 4 semanas consecutivas
+              </span>
             </div>
           </div>
 
-          <p class="text-xs sm:text-sm text-grafite leading-relaxed">
+          <p class="text-xs sm:text-sm text-grafite leading-relaxed text-center">
             Estimativa com base em ticket de produto/encomenda rápida (R$ 67) mantendo ~20 abordagens qualificadas por dia.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- Oferta Principal (R$ 60,00) -->
+    <!-- SEÇÃO: OFERTA / PREÇO -->
     <section id="oferta" class="py-16 sm:py-24 px-4 sm:px-6 border-b border-linha bg-creme/50">
-      <div class="max-w-2xl mx-auto">
-        <div class="bg-creme border border-linha rounded-3xl p-7 sm:p-10 shadow-cartao text-center">
-          <p class="text-xs sm:text-sm uppercase tracking-[0.14em] text-grafite mb-3">
+      <div class="max-w-xl mx-auto">
+        <div class="bg-creme border border-linha rounded-3xl p-7 sm:p-11 shadow-editorial text-center">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-areia border border-linha text-xs font-medium text-carvao mb-5">
             Acesso completo + atualizações
-          </p>
+          </span>
 
-          <h2 class="text-2xl sm:text-4xl font-semibold text-tinta mb-4">
+          <h2 class="text-2xl sm:text-4xl font-semibold text-tinta mb-3">
             Kit Do Elogio ao Pix
           </h2>
 
-          <p class="text-sm sm:text-base text-carvao leading-relaxed max-w-lg mx-auto mb-8">
+          <p class="text-sm sm:text-base text-carvao leading-relaxed mb-7">
             Tudo o que você precisa para empacotar sua arte ou poesia, publicar com intenção e converter quem já curte seu trabalho no Direct.
           </p>
 
-          <div class="bg-areia border border-linha rounded-2xl p-6 mb-7">
+          <div class="bg-papel border border-linha rounded-2xl py-6 px-5 mb-7">
             <p class="text-sm text-grafite line-through mb-1">
               De R$ 297,00
             </p>
             <p class="text-4xl sm:text-5xl font-semibold text-tinta tracking-tight mb-2">
               R$ 60,00
             </p>
-            <p class="text-xs sm:text-sm text-carvao">
-              Pagamento único via Pix ou cartão
+            <p class="text-xs sm:text-sm text-grafite">
+              Pagamento único via Pix ou cartão • Entrega imediata em PDF
             </p>
           </div>
 
           <button
             type="button"
             onclick="abrirCheckout('Kit Do Elogio ao Pix', 'R$ 60,00')"
-            class="w-full py-4 px-6 rounded-2xl bg-white hover:bg-carvao text-papel font-semibold text-base sm:text-lg shadow-cartao transition-all cursor-pointer mb-5"
+            class="w-full py-4 px-6 rounded-2xl bg-brechaAzul hover:bg-brechaAzulEscuro text-white font-semibold text-base sm:text-lg shadow-cartao transition-all cursor-pointer mb-5"
           >
             Garantir meu acesso agora
           </button>
 
-          <p class="text-xs sm:text-sm text-carvao max-w-lg mx-auto leading-relaxed mb-3">
-            📄 PDF pronto e entregue na hora: o arquivo está finalizado no Google Drive e é entregue assim que o pagamento de R$ 60,00 for realizado no Mercado Pago.
-          </p>
-
-          <p class="text-xs sm:text-sm text-grafite max-w-lg mx-auto leading-relaxed">
-            🔒 Garantia de 7 dias: se testar os roteiros e sentir que não é para o seu momento, devolvemos 100% do valor.
+          <p class="text-xs sm:text-sm text-carvao leading-relaxed">
+            🔒 <strong class="font-semibold text-tinta">Garantia de 7 dias:</strong> se testar os roteiros e sentir que não é para o seu momento, devolvemos 100% do valor.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- Perguntas Frequentes -->
-    <section id="faq" class="py-16 sm:py-24 px-4 sm:px-6">
+    <!-- SEÇÃO: PERGUNTAS FREQUENTES (FAQ) -->
+    <section id="duvidas" class="py-16 sm:py-24 px-4 sm:px-6">
       <div class="max-w-3xl mx-auto">
-        <div class="text-center mb-10 sm:mb-12">
-          <p class="text-xs sm:text-sm uppercase tracking-[0.12em] text-grafite mb-3">
+        <div class="text-center mb-12">
+          <p class="text-xs uppercase tracking-[0.18em] text-grafite mb-3">
             Tire suas dúvidas
           </p>
           <h2 class="text-2xl sm:text-4xl font-semibold text-tinta">
@@ -455,98 +456,53 @@
 
         <div class="space-y-4">
           <!-- Pergunta 1 -->
-          <div class="faq-item bg-creme border border-linha rounded-2xl shadow-suave overflow-hidden" data-open="true">
+          <div class="faq-item bg-creme border border-linha rounded-2xl overflow-hidden">
             <button
               type="button"
-              onclick="alternarFaq(this)"
+              class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer"
               aria-expanded="true"
-              class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-areia transition-colors cursor-pointer"
             >
-              <span class="text-base sm:text-lg font-semibold text-tinta leading-snug">
+              <span class="text-base sm:text-lg font-semibold text-tinta">
                 Funciona mesmo se eu tiver poucos seguidores?
               </span>
-              <span class="faq-icone w-7 h-7 rounded-full border border-linha bg-areia text-tinta flex items-center justify-center text-base font-medium shrink-0">
-                −
-              </span>
+              <span class="faq-icon text-xl font-medium text-tinta shrink-0">−</span>
             </button>
-            <div class="faq-content">
-              <div class="faq-inner">
-                <p class="px-6 pb-6 pt-1 text-sm sm:text-base text-carvao leading-relaxed border-t border-linha">
-                  Sim. O método ensina a abordar tanto quem curte suas postagens quanto pessoas que já interagem com poesia e arte em perfis maiores do nicho — você não precisa de milhares de seguidores para fazer as primeiras vendas.
-                </p>
-              </div>
+            <div class="faq-content px-6 pb-5 text-sm sm:text-base text-carvao leading-relaxed">
+              Sim. O método ensina a abordar tanto quem curte suas postagens quanto pessoas que já interagem com poesia e arte em perfis maiores do nicho — você não precisa de milhares de seguidores para fazer as primeiras vendas.
             </div>
           </div>
 
           <!-- Pergunta 2 -->
-          <div class="faq-item bg-creme border border-linha rounded-2xl shadow-suave overflow-hidden" data-open="false">
+          <div class="faq-item bg-creme border border-linha rounded-2xl overflow-hidden">
             <button
               type="button"
-              onclick="alternarFaq(this)"
-              aria-expanded="false"
-              class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-areia transition-colors cursor-pointer"
+              class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer"
+              aria-expanded="true"
             >
-              <span class="text-base sm:text-lg font-semibold text-tinta leading-snug">
+              <span class="text-base sm:text-lg font-semibold text-tinta">
                 Eu tenho vergonha de vender no Direct. Os roteiros são agressivos?
               </span>
-              <span class="faq-icone w-7 h-7 rounded-full border border-linha bg-areia text-tinta flex items-center justify-center text-base font-medium shrink-0">
-                +
-              </span>
+              <span class="faq-icon text-xl font-medium text-tinta shrink-0">−</span>
             </button>
-            <div class="faq-content">
-              <div class="faq-inner">
-                <p class="px-6 pb-6 pt-1 text-sm sm:text-base text-carvao leading-relaxed border-t border-linha">
-                  Não. Todas as mensagens começam com conexão genuína sobre a arte ou o tema curtido, sem textão copiado e sem pressão — a oferta só aparece quando a própria pessoa demonstra interesse.
-                </p>
-              </div>
+            <div class="faq-content px-6 pb-5 text-sm sm:text-base text-carvao leading-relaxed">
+              Não. Todas as mensagens começam com conexão genuína sobre a arte ou o tema curtido, sem textão copiado e sem pressão — a oferta só aparece quando a própria pessoa demonstra interesse.
             </div>
           </div>
 
           <!-- Pergunta 3 -->
-          <div class="faq-item bg-creme border border-linha rounded-2xl shadow-suave overflow-hidden" data-open="false">
+          <div class="faq-item bg-creme border border-linha rounded-2xl overflow-hidden">
             <button
               type="button"
-              onclick="alternarFaq(this)"
-              aria-expanded="false"
-              class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-areia transition-colors cursor-pointer"
+              class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer"
+              aria-expanded="true"
             >
-              <span class="text-base sm:text-lg font-semibold text-tinta leading-snug">
+              <span class="text-base sm:text-lg font-semibold text-tinta">
                 Serve tanto para poesia quanto para pintura, desenho ou arte digital?
               </span>
-              <span class="faq-icone w-7 h-7 rounded-full border border-linha bg-areia text-tinta flex items-center justify-center text-base font-medium shrink-0">
-                +
-              </span>
+              <span class="faq-icon text-xl font-medium text-tinta shrink-0">−</span>
             </button>
-            <div class="faq-content">
-              <div class="faq-inner">
-                <p class="px-6 pb-6 pt-1 text-sm sm:text-base text-carvao leading-relaxed border-t border-linha">
-                  Sim. Os exemplos e formatos prontos cobrem textos/poesias (encomendas personalizadas, zines, quadros com versos) e artes visuais (prints, retratos, ilustrações digitais e telas).
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Pergunta 4 -->
-          <div class="faq-item bg-creme border border-linha rounded-2xl shadow-suave overflow-hidden" data-open="false">
-            <button
-              type="button"
-              onclick="alternarFaq(this)"
-              aria-expanded="false"
-              class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-areia transition-colors cursor-pointer"
-            >
-              <span class="text-base sm:text-lg font-semibold text-tinta leading-snug">
-                Como funciona a entrega do PDF após o pagamento?
-              </span>
-              <span class="faq-icone w-7 h-7 rounded-full border border-linha bg-areia text-tinta flex items-center justify-center text-base font-medium shrink-0">
-                +
-              </span>
-            </button>
-            <div class="faq-content">
-              <div class="faq-inner">
-                <p class="px-6 pb-6 pt-1 text-sm sm:text-base text-carvao leading-relaxed border-t border-linha">
-                  O PDF já está pronto no Google Drive e é entregue assim que o pagamento de R$ 60,00 é realizado no Mercado Pago, para você abrir e baixar no celular ou computador.
-                </p>
-              </div>
+            <div class="faq-content px-6 pb-5 text-sm sm:text-base text-carvao leading-relaxed">
+              Sim. Os exemplos e formatos prontos cobrem textos/poesias (encomendas personalizadas, zines, quadros com versos) e artes visuais (prints, retratos, ilustrações digitais e telas).
             </div>
           </div>
         </div>
@@ -554,263 +510,163 @@
     </section>
   </main>
 
-  <!-- Rodapé -->
-  <footer class="border-t border-linha py-10 px-4 sm:px-6 bg-creme">
-    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-grafite">
-      <p class="text-tinta font-medium">Kit Do Elogio ao Pix</p>
-      <p>Roteiros, formatos de produto rápido e abordagem humana para artistas e poetas.</p>
+  <!-- Rodapé Minimalista -->
+  <footer class="border-t border-linha py-10 px-4 sm:px-6 text-center text-xs sm:text-sm text-grafite">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p>Kit Do Elogio ao Pix — Todos os direitos reservados.</p>
+      <p>Feito para quem cria arte e poesia com verdade.</p>
     </div>
   </footer>
 
-  <!-- Modal de Checkout / Acesso -->
+  <!-- Modal de Checkout / Pagamento Mercado Pago + Entrega PDF -->
   <div
-    id="modalCheckout"
-    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+    id="checkoutModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-xs p-4"
     role="dialog"
     aria-modal="true"
-    aria-labelledby="tituloModalCheckout"
+    aria-labelledby="modalTitulo"
   >
-    <div class="bg-creme border border-linha rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-cartao relative">
+    <div class="bg-creme border border-linha rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-editorial relative">
       <button
         type="button"
-        onclick="fecharModalCheckout()"
+        onclick="fecharCheckout()"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-areia hover:bg-tinta hover:text-papel text-tinta flex items-center justify-center text-lg transition-colors cursor-pointer"
         aria-label="Fechar janela"
-        class="w-9 h-9 rounded-full bg-areia border border-linha text-tinta hover:bg-[#262626] flex items-center justify-center text-base transition-colors cursor-pointer float-right"
       >
-        ✕
+        ×
       </button>
 
-      <div id="etapaFormularioCheckout" class="space-y-4 clear-both pt-1">
-        <p class="text-xs uppercase tracking-wider text-grafite">
-          Checkout • R$ 60,00
-        </p>
-        <h3 id="tituloModalCheckout" class="text-2xl font-semibold text-tinta">
-          Kit Do Elogio ao Pix
-        </h3>
-        <p class="text-sm text-carvao leading-relaxed">
-          Informe seu nome e e-mail para registrar sua referência de acesso e abrir o pagamento de <strong class="text-tinta">R$ 60,00</strong> no Mercado Pago.
-        </p>
+      <span class="inline-block px-3 py-1 rounded-full bg-areia border border-linha text-xs text-carvao mb-3">
+        Acesso imediato • PDF pronto
+      </span>
 
-        <form id="formCheckout" class="space-y-4 pt-1">
-          <div>
-            <label for="nomeComprador" class="block text-xs font-medium text-carvao mb-1.5">
-              Seu nome
-            </label>
-            <input
-              id="nomeComprador"
-              type="text"
-              required
-              placeholder="Ex.: Marina Souza"
-              class="w-full px-4 py-3 rounded-xl bg-areia border border-linha text-tinta placeholder-grafite text-sm focus:outline-none focus:border-white"
-            />
-          </div>
+      <h3 id="modalTitulo" class="text-2xl font-semibold text-tinta mb-1">
+        Kit Do Elogio ao Pix
+      </h3>
+      <p id="modalPreco" class="text-lg font-medium text-carvao mb-5">
+        R$ 60,00 — Pagamento único
+      </p>
 
-          <div>
-            <label for="emailComprador" class="block text-xs font-medium text-carvao mb-1.5">
-              Seu melhor e-mail
-            </label>
-            <input
-              id="emailComprador"
-              type="email"
-              required
-              placeholder="voce@exemplo.com"
-              class="w-full px-4 py-3 rounded-xl bg-areia border border-linha text-tinta placeholder-grafite text-sm focus:outline-none focus:border-white"
-            />
-          </div>
-
-          <div>
-            <span class="block text-xs font-medium text-carvao mb-1.5">
-              Forma de pagamento no Mercado Pago
-            </span>
-            <div class="grid grid-cols-2 gap-2.5">
-              <button
-                type="button"
-                data-via="Pix"
-                onclick="selecionarViaPagamento(this)"
-                class="via-btn py-2.5 px-3 rounded-xl border border-white bg-white text-papel text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
-              >
-                Pix
-              </button>
-              <button
-                type="button"
-                data-via="Cartão"
-                onclick="selecionarViaPagamento(this)"
-                class="via-btn py-2.5 px-3 rounded-xl border border-linha bg-areia text-carvao text-xs sm:text-sm font-medium hover:text-tinta transition-colors cursor-pointer"
-              >
-                Cartão
-              </button>
-            </div>
-          </div>
-
-          <button
-            type="submit"
-            class="w-full py-3.5 px-5 rounded-2xl bg-white hover:bg-carvao text-papel font-semibold text-sm sm:text-base transition-colors cursor-pointer mt-2"
-          >
-            Ir para o Mercado Pago (R$ 60,00)
-          </button>
-        </form>
+      <div class="bg-papel border border-linha rounded-2xl p-4 mb-5 space-y-2 text-xs sm:text-sm text-carvao leading-relaxed">
+        <p class="font-semibold text-tinta">Como funciona sua entrega:</p>
+        <p>1. Clique abaixo para concluir o pagamento de <strong class="text-tinta">R$ 60,00</strong> via Pix ou cartão no Mercado Pago.</p>
+        <p>2. Assim que o pagamento for confirmado, você é levado(a) automaticamente ao PDF completo <strong class="text-tinta">Kit do Elogio ao Pix</strong>.</p>
       </div>
 
-      <!-- Tela de Confirmação após abrir o checkout -->
-      <div id="etapaConfirmacaoCheckout" class="hidden text-center py-4 space-y-4 clear-both">
-        <div class="w-12 h-12 rounded-full bg-areia text-tinta border border-linha flex items-center justify-center text-xl font-bold mx-auto">
-          ✓
-        </div>
-        <h3 class="text-2xl font-semibold text-tinta">
-          Redirecionando para o Mercado Pago
-        </h3>
-        <p id="mensagemConfirmacaoDetalhe" class="text-sm sm:text-base text-carvao leading-relaxed">
-          Seu acesso ao checkout de R$ 60,00 foi aberto. Seu PDF já está pronto e será entregue assim que o pagamento for realizado.
-        </p>
-        <div class="bg-areia border border-linha rounded-2xl p-4 text-left space-y-1.5">
-          <p class="text-xs font-semibold text-tinta">
-            Link de entrega do PDF (entregue assim que o pagamento for realizado):
-          </p>
-          <a
-            id="linkEntregaPdfModal"
-            href="https://drive.google.com/file/d/18BAtAsvPNG6fhQhHnQXKtHOh1Yj_xU0f/view?usp=sharing"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-xs text-carvao underline break-all hover:text-tinta"
-          >
-            https://drive.google.com/file/d/18BAtAsvPNG6fhQhHnQXKtHOh1Yj_xU0f/view?usp=sharing
-          </a>
-        </div>
-        <p class="text-xs text-grafite">
-          Caso o checkout não tenha aberto automaticamente, acesse: https://mpago.la/33Bd3P1
-        </p>
-        <button
-          type="button"
-          onclick="fecharModalCheckout()"
-          class="mt-2 px-6 py-3 rounded-xl border border-linha bg-areia hover:bg-[#262626] text-tinta text-sm font-medium transition-colors cursor-pointer"
+      <div>
+        <a
+          href="https://mpago.la/33Bd3P1"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full py-3.5 px-5 rounded-2xl bg-brechaAzul hover:bg-brechaAzulEscuro text-white font-semibold text-sm sm:text-base transition-colors flex items-center justify-center text-center"
         >
-          Voltar à página
-        </button>
+          Pagar R$ 60,00 no Mercado Pago
+        </a>
       </div>
     </div>
   </div>
 
+  <!-- Scripts de interatividade (Simulador, FAQ e Modal) -->
   <script>
-    // =========================================================================
-    // 1. SIMULADOR MENSAL INTERATIVO
-    // =========================================================================
-    const TICKET_MEDIO = 67;
-    const SEMANAS_MES = 4;
-    const vendasRange = document.getElementById('vendasSemanaRange');
-    const vendasLabel = document.getElementById('vendasSemanaLabel');
-    const ticketValor = document.getElementById('ticketMedioValor');
-    const potencialValor = document.getElementById('potencialMensalValor');
-
-    function formatarMoedaBRL(valor) {
+    // Formatador de moeda em Real Brasileiro (BRL)
+    function formatarBRL(valor) {
       return valor.toLocaleString('pt-BR', {
         style: 'currency',
-        currency: 'BRL'
+        currency: 'BRL',
       });
     }
 
+    // Simulador de Ganhos Mensais
+    const vendasRange = document.getElementById('vendasSemanaRange');
+    const vendasTexto = document.getElementById('vendasSemanaTexto');
+    const ticketValorEl = document.getElementById('ticketMedioValor');
+    const potencialMensalEl = document.getElementById('potencialMensalValor');
+    const ticketButtons = document.querySelectorAll('.ticket-btn');
+
+    let ticketAtual = 67;
+
     function atualizarSimulador() {
-      const vendasPorSemana = Number(vendasRange.value) || 5;
-      const sufixoVenda = vendasPorSemana === 1 ? 'venda/semana' : 'vendas/semana';
-      vendasLabel.textContent = `${vendasPorSemana} ${sufixoVenda}`;
-      ticketValor.textContent = formatarMoedaBRL(TICKET_MEDIO);
-      potencialValor.textContent = formatarMoedaBRL(vendasPorSemana * TICKET_MEDIO * SEMANAS_MES);
+      const vendasPorSemana = Number(vendasRange.value);
+      const totalMensal = vendasPorSemana * ticketAtual * 4;
+
+      vendasTexto.textContent =
+        vendasPorSemana === 1
+          ? '1 venda/semana'
+          : `${vendasPorSemana} vendas/semana`;
+
+      ticketValorEl.textContent = formatarBRL(ticketAtual);
+      potencialMensalEl.textContent = formatarBRL(totalMensal);
     }
 
     vendasRange.addEventListener('input', atualizarSimulador);
-    atualizarSimulador();
 
-    // =========================================================================
-    // 2. ACORDEÃO DE PERGUNTAS FREQUENTES (FAQ)
-    // =========================================================================
-    function alternarFaq(botao) {
-      const item = botao.closest('.faq-item');
-      const estaAberto = item.getAttribute('data-open') === 'true';
-      const icone = item.querySelector('.faq-icone');
+    ticketButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        ticketAtual = Number(btn.dataset.ticket);
 
-      item.setAttribute('data-open', String(!estaAberto));
-      botao.setAttribute('aria-expanded', String(!estaAberto));
-      if (icone) {
-        icone.textContent = estaAberto ? '+' : '−';
-      }
-    }
+        ticketButtons.forEach((b) => {
+          b.classList.remove('bg-tinta', 'text-papel', 'border-tinta', 'font-semibold');
+          b.classList.add('bg-creme', 'text-carvao', 'border-linha');
+        });
 
-    // =========================================================================
-    // 3. CHECKOUT MERCADO PAGO (R$ 60,00) & ENTREGA EM PDF
-    // =========================================================================
-    const MERCADO_PAGO_URL = 'https://mpago.la/33Bd3P1';
-    const PDF_DELIVERY_URL = 'https://drive.google.com/file/d/18BAtAsvPNG6fhQhHnQXKtHOh1Yj_xU0f/view?usp=sharing';
+        btn.classList.remove('bg-creme', 'text-carvao', 'border-linha');
+        btn.classList.add('bg-tinta', 'text-papel', 'border-tinta', 'font-semibold');
 
-    const modalCheckout = document.getElementById('modalCheckout');
-    const tituloModalCheckout = document.getElementById('tituloModalCheckout');
-    const etapaFormulario = document.getElementById('etapaFormularioCheckout');
-    const etapaConfirmacao = document.getElementById('etapaConfirmacaoCheckout');
-    const mensagemConfirmacaoDetalhe = document.getElementById('mensagemConfirmacaoDetalhe');
-    const formCheckout = document.getElementById('formCheckout');
-
-    let produtoSelecionadoAtual = 'Kit Do Elogio ao Pix';
-    let precoSelecionadoAtual = 'R$ 60,00';
-    let viaPagamentoAtual = 'Pix';
-
-    function abrirCheckout(produto, preco) {
-      produtoSelecionadoAtual = produto || 'Kit Do Elogio ao Pix';
-      precoSelecionadoAtual = preco || 'R$ 60,00';
-      tituloModalCheckout.textContent = `${produtoSelecionadoAtual} — ${precoSelecionadoAtual}`;
-
-      etapaFormulario.classList.remove('hidden');
-      etapaConfirmacao.classList.add('hidden');
-      modalCheckout.classList.remove('hidden');
-      modalCheckout.classList.add('flex');
-    }
-
-    function fecharModalCheckout() {
-      modalCheckout.classList.add('hidden');
-      modalCheckout.classList.remove('flex');
-    }
-
-    function selecionarViaPagamento(botaoClicado) {
-      viaPagamentoAtual = botaoClicado.getAttribute('data-via') || 'Pix';
-      document.querySelectorAll('.via-btn').forEach((btn) => {
-        btn.classList.remove('border-white', 'bg-white', 'text-papel', 'font-semibold');
-        btn.classList.add('border-linha', 'bg-areia', 'text-carvao', 'font-medium');
+        atualizarSimulador();
       });
-      botaoClicado.classList.remove('border-linha', 'bg-areia', 'text-carvao', 'font-medium');
-      botaoClicado.classList.add('border-white', 'bg-white', 'text-papel', 'font-semibold');
+    });
+
+    // Acordeão de Perguntas Frequentes (FAQ)
+    document.querySelectorAll('.faq-trigger').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.faq-item');
+        const content = item.querySelector('.faq-content');
+        const icon = item.querySelector('.faq-icon');
+        const aberto = trigger.getAttribute('aria-expanded') === 'true';
+
+        if (aberto) {
+          trigger.setAttribute('aria-expanded', 'false');
+          content.classList.add('hidden');
+          icon.textContent = '+';
+        } else {
+          trigger.setAttribute('aria-expanded', 'true');
+          content.classList.remove('hidden');
+          icon.textContent = '−';
+        }
+      });
+    });
+
+    // Controle do Modal de Checkout
+    const checkoutModal = document.getElementById('checkoutModal');
+    const modalTitulo = document.getElementById('modalTitulo');
+    const modalPreco = document.getElementById('modalPreco');
+
+    function abrirCheckout(titulo, preco) {
+      modalTitulo.textContent = titulo || 'Kit Do Elogio ao Pix';
+      modalPreco.textContent = `${preco || 'R$ 60,00'} — Pagamento único`;
+      checkoutModal.classList.remove('hidden');
+      checkoutModal.classList.add('flex');
     }
 
-    modalCheckout.addEventListener('click', (evento) => {
-      if (evento.target === modalCheckout) {
-        fecharModalCheckout();
+    function fecharCheckout() {
+      checkoutModal.classList.add('hidden');
+      checkoutModal.classList.remove('flex');
+    }
+
+    checkoutModal.addEventListener('click', (e) => {
+      if (e.target === checkoutModal) {
+        fecharCheckout();
       }
     });
 
-    document.addEventListener('keydown', (evento) => {
-      if (evento.key === 'Escape' && !modalCheckout.classList.contains('hidden')) {
-        fecharModalCheckout();
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !checkoutModal.classList.contains('hidden')) {
+        fecharCheckout();
       }
     });
 
-    formCheckout.addEventListener('submit', (evento) => {
-      evento.preventDefault();
-      const nome = document.getElementById('nomeComprador').value.trim() || 'Comprador(a)';
-      const email = document.getElementById('emailComprador').value.trim();
-
-      try {
-        window.open(MERCADO_PAGO_URL, '_blank', 'noopener,noreferrer');
-      } catch (erro) {
-        // Caso o navegador bloqueie pop-ups, o link direto permanece visível na confirmação
-      }
-
-      mensagemConfirmacaoDetalhe.textContent = `Obrigado, ${nome}. Abrimos o checkout do Mercado Pago (${precoSelecionadoAtual} via ${viaPagamentoAtual}). Seu PDF já está pronto e é entregue assim que o pagamento for realizado; use o link abaixo para acessar no Google Drive (referência: ${email}).`;
-
-      const linkPdfEl = document.getElementById('linkEntregaPdfModal');
-      if (linkPdfEl) {
-        linkPdfEl.href = PDF_DELIVERY_URL;
-        linkPdfEl.textContent = PDF_DELIVERY_URL;
-      }
-
-      etapaFormulario.classList.add('hidden');
-      etapaConfirmacao.classList.remove('hidden');
-    });
+    // Inicializa valores do simulador
+    atualizarSimulador();
   </script>
 </body>
 </html>
