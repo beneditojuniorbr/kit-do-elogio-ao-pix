@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kit Do Elogio ao Pix — Transforme elogios em pedidos reais no Pix</title>
+
+  <!-- Fonte tipográfica Lora do Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            lora: ['"Lora"', 'Georgia', 'serif'],
+            sans: ['"Lora"', 'Georgia', 'serif'],
+          },
+          colors: {
+            papel: '#080808',
+            creme: '#141414',
+            areia: '#1c1c1c',
+            linha: '#262626',
+            tinta: '#ffffff',
+            carvao: '#d4d4d4',
+            grafite: '#a3a3a3',
+            terracota: '#ffffff',
+            terracotaEscura: '#e5e5e5',
+            musgo: '#e5e5e5',
+          },
+          boxShadow: {
+            editorial: '0 14px 36px -14px rgba(0, 0, 0, 0.75)',
+            cartao: '0 6px 20px -8px rgba(0, 0, 0, 0.65)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Garante que Lora seja aplicada integralmente no corpo e nos títulos em fundo preto */
+    body {
+      font-family: 'Lora', Georgia, serif;
+      background-color: #080808;
+      color: #ffffff;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    h1, h2, h3, h4, p, span, button, input, label, a, li {
+      font-family: 'Lora', Georgia, serif;
+    }
+
+    /* Estilização refinada para o controle deslizante (range) no tema escuro */
+    input[type='range'].simulador-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: #262626;
+      border-radius: 999px;
+      outline: none;
+    }
+
+    input[type='range'].simulador-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid #141414;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    input[type='range'].simulador-range::-webkit-slider-thumb:hover {
+      transform: scale(1.08);
+      background: #e5e5e5;
+    }
+
+    input[type='range'].simulador-range::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid #141414;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    /* Transição suave para itens de FAQ */
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease;
+    }
+
+    .faq-item[data-open='true'] .faq-content {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-inner {
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="bg-papel text-tinta selection:bg-white/20 selection:text-white">
+
+  <!-- Barra Superior Editorial Discreta -->
+  <header class="border-b border-linha bg-[#080808]/95 backdrop-blur-sm sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 py-4 flex items-center justify-between gap-4">
+      <a href="#topo" class="inline-flex items-center gap-2.5 text-tinta hover:text-carvao transition-colors">
+        <span class="w-2 h-2 rounded-full bg-white inline-block" aria-hidden="true"></span>
+        <span class="text-sm sm:text-base font-semibold tracking-tight">Kit Do Elogio ao Pix</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm text-grafite" aria-label="Navegação principal">
+        <a href="#bloqueios" class="hover:text-tinta transition-colors">Bloqueios</a>
+        <a href="#como-funciona" class="hover:text-tinta transition-colors">Como funciona</a>
+        <a href="#simulador" class="hover:text-tinta transition-colors">Simulador</a>
+        <a href="#faq" class="hover:text-tinta transition-colors">Perguntas</a>
+      </nav>
+
+      <a
+        href="#oferta"
+        class="text-xs sm:text-sm font-medium px-4 py-2 rounded-full border border-linha bg-creme hover:bg-areia hover:text-tinta transition-colors"
+      >
+        Garantir acesso
+      </a>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- 1. HERO / TOPO -->
+    <section class="pt-12 pb-16 sm:pt-20 sm:pb-24 px-5 sm:px-8 border-b border-linha bg-[#080808]">
+      <div class="max-w-3xl mx-auto text-center">
+        <p class="text-xs sm:text-sm uppercase tracking-[0.16em] text-grafite font-medium mb-5">
+          Caderno prático para artistas &amp; poetas
+        </p>
+
+        <h1 class="text-3xl sm:text-5xl font-semibold text-tinta leading-[1.2] tracking-[-0.015em] mb-6">
+          Transforme elogios de “que lindo!” em pedidos reais no Pix — sem parecer vendedor chato.
+        </h1>
+
+        <p class="text-base sm:text-xl text-carvao leading-relaxed max-w-2xl mx-auto mb-9 font-normal">
+          Um guia prático com formatos de produto rápido, ganchos de postagem e mensagens prontas de Direct para quem cria arte ou poesia de verdade, mas trava na hora de transformar curtidas em vendas.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5 mb-7">
+          <a
+            href="https://mpago.la/33Bd3P1"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-mp-checkout="true"
+            class="w-full sm:w-auto px-7 py-4 rounded-xl bg-white hover:bg-[#e5e5e5] text-[#080808] font-semibold text-base shadow-editorial transition-all cursor-pointer active:scale-[0.99] text-center"
+          >
+            Quero destravar minhas vendas por R$60,00
+          </a>
+
+          <a
+            href="#como-funciona"
+            class="w-full sm:w-auto px-6 py-4 rounded-xl border border-linha bg-creme hover:bg-areia text-tinta font-medium text-base transition-colors"
+          >
+            Veja como funciona
+          </a>
+        </div>
+
+        <p class="text-xs sm:text-sm text-grafite leading-relaxed">
+          Entrega imediata em PDF • Aplicável mesmo com perfil pequeno • Garantia incondicional de 7 dias
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. SEÇÃO DE DORES / BLOQUEIOS -->
+    <section id="bloqueios" class="py-16 sm:py-24 px-5 sm:px-8 border-b border-linha bg-[#0e0e0e]">
+      <div class="max-w-5xl mx-auto">
+        <div class="max-w-3xl mx-auto text-center mb-12 sm:mb-14">
+          <span class="inline-block text-xs uppercase tracking-[0.14em] text-grafite mb-3">
+            Reconhecendo o atrito
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-semibold text-tinta leading-[1.25]">
+            Se você cria arte ou poesia, provavelmente trava aqui: Três bloqueios que impedem obras incríveis de virarem renda.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7">
+          <!-- Card 1 -->
+          <article class="bg-creme border border-linha rounded-2xl p-6 sm:p-7 shadow-cartao flex flex-col justify-between">
+            <div>
+              <div class="w-9 h-9 rounded-full bg-areia border border-linha flex items-center justify-center text-sm font-semibold text-tinta mb-5">
+                I
+              </div>
+              <h3 class="text-xl font-semibold text-tinta mb-3 leading-snug">
+                Muito elogio e zero vendas
+              </h3>
+              <p class="text-sm sm:text-base text-carvao leading-relaxed">
+                As pessoas curtem, salvam e comentam “que lindo!”, mas quando você abre encomenda ou divulga um trabalho, ninguém pergunta o preço nem compra.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="bg-creme border border-linha rounded-2xl p-6 sm:p-7 shadow-cartao flex flex-col justify-between">
+            <div>
+              <div class="w-9 h-9 rounded-full bg-areia border border-linha flex items-center justify-center text-sm font-semibold text-tinta mb-5">
+                II
+              </div>
+              <h3 class="text-xl font-semibold text-tinta mb-3 leading-snug">
+                Obra solta, sem produto pronto
+              </h3>
+              <p class="text-sm sm:text-base text-carvao leading-relaxed">
+                Você tem dezenas de poemas e artes guardadas ou soltas no feed, mas ainda não empacotou isso em um item simples de comprar hoje (como presente, pôster ou zine).
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="bg-creme border border-linha rounded-2xl p-6 sm:p-7 shadow-cartao flex flex-col justify-between">
+            <div>
+              <div class="w-9 h-9 rounded-full bg-areia border border-linha flex items-center justify-center text-sm font-semibold text-tinta mb-5">
+                III
+              </div>
+              <h3 class="text-xl font-semibold text-tinta mb-3 leading-snug">
+                Vergonha de parecer invasivo
+              </h3>
+              <p class="text-sm sm:text-base text-carvao leading-relaxed">
+                Só de pensar em chamar quem curtiu no Direct ou falar de valor, bate o medo de soar desesperado ou de “sujar” o lado artístico da sua obra.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SEÇÃO DO MÉTODO / SISTEMA -->
+    <section id="como-funciona" class="py-16 sm:py-24 px-5 sm:px-8 border-b border-linha bg-[#080808]">
+      <div class="max-w-5xl mx-auto">
+        <div class="max-w-2xl mx-auto text-center mb-14">
+          <p class="text-xs uppercase tracking-[0.14em] text-grafite font-medium mb-3">
+            Arquitetura do método
+          </p>
+          <h2 class="text-2xl sm:text-4xl font-semibold text-tinta leading-[1.25] mb-3">
+            O Sistema Kit Do Elogio ao Pix
+          </h2>
+          <p class="text-base sm:text-lg text-carvao leading-relaxed">
+            Uma rotina simples em 3 passos para vender todos os dias
+          </p>
+        </div>
+
+        <div class="space-y-6">
+          <!-- Passo 1 -->
+          <div class="bg-creme border border-linha rounded-2xl p-6 sm:p-8 shadow-cartao grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+            <div class="md:col-span-2 flex items-center gap-3 md:block">
+              <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-areia border border-linha text-lg font-semibold text-tinta">
+                1
+              </span>
+            </div>
+            <div class="md:col-span-10">
+              <h3 class="text-xl sm:text-2xl font-semibold text-tinta mb-2.5">
+                Empacotamento em 1 hora
+              </h3>
+              <p class="text-sm sm:text-base text-carvao leading-relaxed">
+                Transforme poemas e artes que já existem em 4 formatos de giro rápido: poema/arte personalizada para presente, pôster digital imprimível, livreto/zine em PDF e kit afetivo.
+              </p>
+            </div>
+          </div>
+
+          <!-- Passo 2 -->
+          <div class="bg-creme border border-linha rounded-2xl p-6 sm:p-8 shadow-cartao grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+            <div class="md:col-span-2 flex items-center gap-3 md:block">
+              <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-areia border border-linha text-lg font-semibold text-tinta">
+                2
+              </span>
+            </div>
+            <div class="md:col-span-10">
+              <h3 class="text-xl sm:text-2xl font-semibold text-tinta mb-2.5">
+                Posts que filtram compradores
+              </h3>
+              <p class="text-sm sm:text-base text-carvao leading-relaxed">
+                Em vez de postar no vácuo, use 10 modelos de legenda e história por trás da obra que atraem quem quer presentear, decorar ou se identificar — não só outros artistas.
+              </p>
+            </div>
+          </div>
+
+          <!-- Passo 3 -->
+          <div class="bg-creme border border-linha rounded-2xl p-6 sm:p-8 shadow-cartao grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+            <div class="md:col-span-2 flex items-center gap-3 md:block">
+              <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-areia border border-linha text-lg font-semibold text-tinta">
+                3
+              </span>
+            </div>
+            <div class="md:col-span-10">
+              <h3 class="text-xl sm:text-2xl font-semibold text-tinta mb-2.5">
+                Direct humano sem pressão
+              </h3>
+              <p class="text-sm sm:text-base text-carvao leading-relaxed">
+                Roteiros leves de 3 mensagens para puxar assunto com quem curtiu ou comentou, descobrir a ocasião da pessoa e apresentar a sua obra como solução natural.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ENTREGÁVEIS -->
+    <section id="entregaveis" class="py-16 sm:py-24 px-5 sm:px-8 border-b border-linha bg-[#0e0e0e]">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-12">
+          <span class="inline-block text-xs uppercase tracking-[0.14em] text-grafite mb-3">
+            Conteúdo do material (Formato PDF)
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-semibold text-tinta leading-[1.25]">
+            O que você recebe imediatamente
+          </h2>
+        </div>
+
+        <ul class="space-y-4">
+          <li class="bg-creme border border-linha rounded-2xl p-5 sm:p-6 shadow-cartao flex items-start gap-4">
+            <span
+              class="mt-0.5 w-7 h-7 rounded-full bg-areia text-tinta border border-linha flex items-center justify-center text-sm font-bold shrink-0"
+              aria-hidden="true"
+            >
+              ✓
+            </span>
+            <p class="text-sm sm:text-base text-carvao leading-relaxed">
+              <strong class="font-semibold text-tinta">Mapa dos 4 Produtos Rápidos:</strong> como transformar poemas e artes soltas em ofertas de R$ 29 a R$ 147 em uma tarde.
+            </p>
+          </li>
+
+          <li class="bg-creme border border-linha rounded-2xl p-5 sm:p-6 shadow-cartao flex items-start gap-4">
+            <span
+              class="mt-0.5 w-7 h-7 rounded-full bg-areia text-tinta border border-linha flex items-center justify-center text-sm font-bold shrink-0"
+              aria-hidden="true"
+            >
+              ✓
+            </span>
+            <p class="text-sm sm:text-base text-carvao leading-relaxed">
+              <strong class="font-semibold text-tinta">12 Scripts de Direct Anti-Bloqueio:</strong> aberturas naturais para responder curtidas, comentários e enquetes sem parecer robô.
+            </p>
+          </li>
+
+          <li class="bg-creme border border-linha rounded-2xl p-5 sm:p-6 shadow-cartao flex items-start gap-4">
+            <span
+              class="mt-0.5 w-7 h-7 rounded-full bg-areia text-tinta border border-linha flex items-center justify-center text-sm font-bold shrink-0"
+              aria-hidden="true"
+            >
+              ✓
+            </span>
+            <p class="text-sm sm:text-base text-carvao leading-relaxed">
+              <strong class="font-semibold text-tinta">10 Ganchos de Conteúdo Comprador:</strong> ideias prontas de Reels e Stories com contexto emocional de venda.
+            </p>
+          </li>
+
+          <li class="bg-creme border border-linha rounded-2xl p-5 sm:p-6 shadow-cartao flex items-start gap-4">
+            <span
+              class="mt-0.5 w-7 h-7 rounded-full bg-areia text-tinta border border-linha flex items-center justify-center text-sm font-bold shrink-0"
+              aria-hidden="true"
+            >
+              ✓
+            </span>
+            <p class="text-sm sm:text-base text-carvao leading-relaxed">
+              <strong class="font-semibold text-tinta">Tabela de Precificação sem Culpa:</strong> fórmula direta para cobrar o valor justo e responder “tá caro” com elegância.
+            </p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. SIMULADOR INTERATIVO DE POTENCIAL MENSAL -->
+    <section id="simulador" class="py-16 sm:py-24 px-5 sm:px-8 border-b border-linha bg-[#080808]">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+          <span class="inline-block text-xs uppercase tracking-[0.14em] text-grafite font-medium mb-3">
+            Projeção prática
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-semibold text-tinta leading-[1.25] mb-3">
+            Simulador: quanto isso gera por mês?
+          </h2>
+          <p class="text-sm sm:text-base text-carvao leading-relaxed">
+            Ajuste quantas vendas por semana você quer fechar usando a rotina de abordagens:
+          </p>
+        </div>
+
+        <div class="bg-creme border border-linha rounded-3xl p-6 sm:p-10 shadow-editorial">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+            <!-- Controles -->
+            <div class="space-y-7">
+              <!-- Vendas por semana -->
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-3">
+                  <label for="vendasSemanaRange" class="text-sm sm:text-base font-medium text-tinta">
+                    Vendas por semana
+                  </label>
+                  <span
+                    id="vendasSemanaDisplay"
+                    class="px-3 py-1 rounded-full bg-areia border border-linha text-sm font-semibold text-tinta"
+                  >
+                    5 vendas/semana
+                  </span>
+                </div>
+
+                <div class="flex items-center gap-3">
+                  <button
+                    type="button"
+                    id="btnMenosVendas"
+                    aria-label="Diminuir vendas por semana"
+                    class="w-10 h-10 rounded-full border border-linha bg-areia hover:bg-[#262626] text-tinta font-semibold text-lg flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                  >
+                    −
+                  </button>
+
+                  <input
+                    id="vendasSemanaRange"
+                    type="range"
+                    min="1"
+                    max="30"
+                    step="1"
+                    value="5"
+                    class="simulador-range"
+                  />
+
+                  <button
+                    type="button"
+                    id="btnMaisVendas"
+                    aria-label="Aumentar vendas por semana"
+                    class="w-10 h-10 rounded-full border border-linha bg-areia hover:bg-[#262626] text-tinta font-semibold text-lg flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                  >
+                    +
+                  </button>
+                </div>
+                <div class="flex justify-between text-xs text-grafite mt-2 px-12">
+                  <span>1 venda</span>
+                  <span>15 vendas</span>
+                  <span>30 vendas</span>
+                </div>
+              </div>
+
+              <!-- Ticket médio -->
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-3">
+                  <label for="ticketMedioInput" class="text-sm sm:text-base font-medium text-tinta">
+                    Ticket médio
+                  </label>
+                  <span class="text-xs text-grafite italic">Editável (padrão R$ 67)</span>
+                </div>
+
+                <div class="relative flex items-center">
+                  <span class="absolute left-4 text-base font-medium text-grafite pointer-events-none">
+                    R$
+                  </span>
+                  <input
+                    id="ticketMedioInput"
+                    type="number"
+                    min="10"
+                    max="2000"
+                    step="1"
+                    value="67"
+                    class="w-full pl-12 pr-4 py-3 rounded-xl border border-linha bg-areia focus:bg-[#141414] focus:border-white focus:outline-none text-base font-semibold text-tinta transition-colors"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- Resultado em destaque -->
+            <div class="bg-areia border border-linha rounded-2xl p-6 sm:p-8 text-center md:text-left flex flex-col justify-center">
+              <span class="text-xs uppercase tracking-[0.14em] text-grafite mb-2">
+                Potencial mensal (4 sem.)
+              </span>
+
+              <div
+                id="potencialMensalValor"
+                class="text-3xl sm:text-5xl font-semibold text-tinta tracking-tight mb-4"
+              >
+                R$ 1.340
+              </div>
+
+              <p id="resumoSimulacaoDetalhe" class="text-xs sm:text-sm text-carvao leading-relaxed mb-4">
+                5 vendas por semana × R$ 67 de ticket médio × 4 semanas.
+              </p>
+
+              <p class="text-xs text-grafite leading-relaxed border-t border-linha pt-4">
+                Estimativa com base em ticket de produto/encomenda rápida (R$ 67) mantendo ~20 abordagens qualificadas por dia.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SEÇÃO DE OFERTA PRINCIPAL -->
+    <section id="oferta" class="py-16 sm:py-24 px-5 sm:px-8 border-b border-linha bg-[#0e0e0e]">
+      <div class="max-w-3xl mx-auto">
+        <div class="bg-creme border border-linha rounded-3xl p-7 sm:p-12 shadow-editorial text-center">
+          <span class="inline-block px-4 py-1.5 rounded-full bg-areia border border-linha text-xs font-medium text-carvao mb-5">
+            Acesso completo + atualizações
+          </span>
+
+          <h2 class="text-2xl sm:text-4xl font-semibold text-tinta mb-4">
+            Kit Do Elogio ao Pix
+          </h2>
+
+          <p class="text-sm sm:text-lg text-carvao leading-relaxed max-w-xl mx-auto mb-8">
+            Tudo o que você precisa para empacotar sua arte ou poesia, publicar com intenção e converter quem já curte seu trabalho no Direct.
+          </p>
+
+          <div class="bg-areia border border-linha rounded-2xl py-6 px-5 max-w-md mx-auto mb-8">
+            <p class="text-sm text-grafite line-through mb-1">
+              De R$ 297,00
+            </p>
+            <p class="text-4xl sm:text-5xl font-semibold text-tinta tracking-tight mb-2">
+              R$ 60,00
+            </p>
+            <p class="text-xs sm:text-sm text-carvao">
+              Pagamento único via Pix ou cartão • Kit completo em PDF entregue após confirmação
+            </p>
+          </div>
+
+          <a
+            href="https://mpago.la/33Bd3P1"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-mp-checkout="true"
+            class="inline-block w-full sm:w-auto px-9 py-4 rounded-xl bg-white hover:bg-[#e5e5e5] text-[#080808] font-semibold text-base sm:text-lg shadow-editorial transition-all cursor-pointer active:scale-[0.99] mb-5 text-center"
+          >
+            Garantir meu acesso agora
+          </a>
+
+          <p class="text-xs sm:text-sm text-carvao max-w-lg mx-auto leading-relaxed mb-3">
+            📄 Entrega em PDF: assim que o pagamento for confirmado no Mercado Pago, você recebe o acesso ao kit completo em PDF para baixar e consultar quando quiser.
+          </p>
+
+          <p class="text-xs sm:text-sm text-carvao max-w-lg mx-auto leading-relaxed">
+            🔒 Garantia de 7 dias: se testar os roteiros e sentir que não é para o seu momento, devolvemos 100% do valor.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PERGUNTAS FREQUENTES (ACORDEÃO INTERATIVO COM − / +) -->
+    <section id="faq" class="py-16 sm:py-24 px-5 sm:px-8 bg-[#080808]">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-12">
+          <span class="inline-block text-xs uppercase tracking-[0.14em] text-grafite mb-3">
+            Dúvidas comuns
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-semibold text-tinta">
+            Perguntas frequentes
+          </h2>
+        </div>
+
+        <div class="space-y-4" id="faqLista">
+          <!-- Item 1 (aberto por padrão para demonstrar o sinal −) -->
+          <div class="faq-item bg-creme border border-linha rounded-2xl shadow-cartao overflow-hidden" data-open="true">
+            <button
+              type="button"
+              onclick="alternarFaq(this)"
+              aria-expanded="true"
+              class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-areia transition-colors cursor-pointer"
+            >
+              <span class="text-base sm:text-lg font-semibold text-tinta leading-snug">
+                Funciona mesmo se eu tiver poucos seguidores?
+              </span>
+              <span class="faq-icone w-7 h-7 rounded-full border border-linha bg-areia text-tinta flex items-center justify-center text-base font-medium shrink-0">
+                −
+              </span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner">
+                <p class="px-6 pb-6 pt-1 text-sm sm:text-base text-carvao leading-relaxed border-t border-linha">
+                  Sim. O método ensina a abordar tanto quem curte suas postagens quanto pessoas que já interagem com poesia e arte em perfis maiores do nicho — você não precisa de milhares de seguidores para fazer as primeiras vendas.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="faq-item bg-creme border border-linha rounded-2xl shadow-cartao overflow-hidden" data-open="false">
+            <button
+              type="button"
+              onclick="alternarFaq(this)"
+              aria-expanded="false"
+              class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-areia transition-colors cursor-pointer"
+            >
+              <span class="text-base sm:text-lg font-semibold text-tinta leading-snug">
+                Eu tenho vergonha de vender no Direct. Os roteiros são agressivos?
+              </span>
+              <span class="faq-icone w-7 h-7 rounded-full border border-linha bg-areia text-tinta flex items-center justify-center text-base font-medium shrink-0">
+                +
+              </span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner">
+                <p class="px-6 pb-6 pt-1 text-sm sm:text-base text-carvao leading-relaxed border-t border-linha">
+                  Não. Todas as mensagens começam com conexão genuína sobre a arte ou o tema curtido, sem textão copiado e sem pressão — a oferta só aparece quando a própria pessoa demonstra interesse.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="faq-item bg-creme border border-linha rounded-2xl shadow-cartao overflow-hidden" data-open="false">
+            <button
+              type="button"
+              onclick="alternarFaq(this)"
+              aria-expanded="false"
+              class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-areia transition-colors cursor-pointer"
+            >
+              <span class="text-base sm:text-lg font-semibold text-tinta leading-snug">
+                Serve tanto para poesia quanto para pintura, desenho ou arte digital?
+              </span>
+              <span class="faq-icone w-7 h-7 rounded-full border border-linha bg-areia text-tinta flex items-center justify-center text-base font-medium shrink-0">
+                +
+              </span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner">
+                <p class="px-6 pb-6 pt-1 text-sm sm:text-base text-carvao leading-relaxed border-t border-linha">
+                  Sim. Os exemplos e formatos prontos cobrem textos/poesias (encomendas personalizadas, zines, quadros com versos) e artes visuais (prints, retratos, ilustrações digitais e telas).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 4: Formato e Entrega em PDF -->
+          <div class="faq-item bg-creme border border-linha rounded-2xl shadow-cartao overflow-hidden" data-open="false">
+            <button
+              type="button"
+              onclick="alternarFaq(this)"
+              aria-expanded="false"
+              class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-areia transition-colors cursor-pointer"
+            >
+              <span class="text-base sm:text-lg font-semibold text-tinta leading-snug">
+                Como funciona a entrega do PDF após o pagamento?
+              </span>
+              <span class="faq-icone w-7 h-7 rounded-full border border-linha bg-areia text-tinta flex items-center justify-center text-base font-medium shrink-0">
+                +
+              </span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner">
+                <p class="px-6 pb-6 pt-1 text-sm sm:text-base text-carvao leading-relaxed border-t border-linha">
+                  O material é entregue em formato PDF para você ler e aplicar no celular ou computador. Assim que o pagamento de R$ 60,00 for realizado e confirmado no Mercado Pago, a entrega do seu PDF é liberada imediatamente.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé Editorial -->
+  <footer class="border-t border-linha bg-creme py-10 px-5 sm:px-8">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-grafite">
+      <div class="flex items-center gap-2">
+        <span class="font-semibold text-tinta">Kit Do Elogio ao Pix</span>
+        <span>•</span>
+        <span>Feito para quem cria com verdade</span>
+      </div>
+      <div>
+        Entrega em PDF após pagamento • Garantia incondicional de 7 dias
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL ELEGANTE DE SIMULAÇÃO DE CHECKOUT (PIX OU CARTÃO) -->
+  <div
+    id="modalCheckout"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitulo"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-[2px]"
+  >
+    <div class="bg-creme border border-linha rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-editorial relative">
+      <button
+        type="button"
+        id="fecharModalBtn"
+        aria-label="Fechar janela de checkout"
+        class="w-9 h-9 rounded-full border border-linha bg-areia hover:bg-[#262626] text-tinta flex items-center justify-center text-base font-medium absolute top-5 right-5 transition-colors cursor-pointer"
+      >
+        ✕
+      </button>
+
+      <div id="etapaFormularioCheckout">
+        <span class="inline-block text-xs uppercase tracking-[0.14em] text-grafite font-medium mb-2">
+          Simulação de pedido
+        </span>
+        <h3 id="modalTitulo" class="text-2xl font-semibold text-tinta mb-1.5">
+          Kit Do Elogio ao Pix
+        </h3>
+        <p id="modalSubtituloCondicao" class="text-sm text-grafite mb-6">
+          Valor selecionado: <strong class="text-tinta" id="modalPrecoValor">R$ 60,00</strong>
+        </p>
+
+        <!-- Seletor Pix / Cartão -->
+        <div class="grid grid-cols-2 gap-3 mb-5">
+          <button
+            type="button"
+            id="metodoPixBtn"
+            onclick="selecionarMetodoPagamento('pix')"
+            class="py-3 px-4 rounded-xl border border-white bg-white/10 text-tinta text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+          >
+            <span>◇</span>
+            <span>Pix (imediato)</span>
+          </button>
+
+          <button
+            type="button"
+            id="metodoCartaoBtn"
+            onclick="selecionarMetodoPagamento('cartao')"
+            class="py-3 px-4 rounded-xl border border-linha bg-areia text-carvao text-sm font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer"
+          >
+            <span>▭</span>
+            <span>Cartão</span>
+          </button>
+        </div>
+
+        <form id="formCheckoutSimulado" class="space-y-4">
+          <div>
+            <label for="nomeComprador" class="block text-xs sm:text-sm font-medium text-tinta mb-1.5">
+              Seu nome artístico ou completo
+            </label>
+            <input
+              id="nomeComprador"
+              type="text"
+              required
+              placeholder="Ex.: Clara Menezes"
+              class="w-full px-4 py-3 rounded-xl border border-linha bg-areia focus:bg-[#141414] focus:border-white focus:outline-none text-sm text-tinta"
+            />
+          </div>
+
+          <div>
+            <label for="emailComprador" class="block text-xs sm:text-sm font-medium text-tinta mb-1.5">
+              E-mail para receber o material
+            </label>
+            <input
+              id="emailComprador"
+              type="email"
+              required
+              placeholder="voce@exemplo.com.br"
+              class="w-full px-4 py-3 rounded-xl border border-linha bg-areia focus:bg-[#141414] focus:border-white focus:outline-none text-sm text-tinta"
+            />
+          </div>
+
+          <!-- Bloco dinâmico Pix ou Cartão -->
+          <div id="painelPix" class="p-4 rounded-2xl bg-areia border border-linha text-xs sm:text-sm text-carvao space-y-2">
+            <div class="flex items-center justify-between font-medium text-tinta">
+              <span>Chave Pix copia e cola (simulada)</span>
+              <span class="text-xs text-carvao font-semibold">Liberação instantânea</span>
+            </div>
+            <div class="flex items-center justify-between gap-2 bg-[#080808] border border-linha rounded-xl px-3 py-2">
+              <code id="chavePixSimulada" class="text-xs text-tinta truncate">00020126580014BR.GOV.BCB.PIX0136kit-elogio-ao-pix-acesso-imediato</code>
+              <button
+                type="button"
+                onclick="copiarChavePix()"
+                class="text-xs font-semibold text-white hover:underline shrink-0 cursor-pointer"
+              >
+                Copiar
+              </button>
+            </div>
+            <p id="feedbackCopiaPix" class="text-xs text-carvao hidden">Código Pix copiado para a área de transferência.</p>
+          </div>
+
+          <div id="painelCartao" class="hidden p-4 rounded-2xl bg-areia border border-linha space-y-3">
+            <div>
+              <label for="numeroCartaoSimulado" class="block text-xs font-medium text-tinta mb-1">
+                Número do cartão (simulado)
+              </label>
+              <input
+                id="numeroCartaoSimulado"
+                type="text"
+                inputmode="numeric"
+                placeholder="0000 0000 0000 0000"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-linha bg-[#080808] text-sm text-tinta focus:border-white focus:outline-none"
+              />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="validadeCartao" class="block text-xs font-medium text-tinta mb-1">
+                  Validade
+                </label>
+                <input
+                  id="validadeCartao"
+                  type="text"
+                  placeholder="MM/AA"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-linha bg-[#080808] text-sm text-tinta focus:border-white focus:outline-none"
+                />
+              </div>
+              <div>
+                <label for="cvvCartao" class="block text-xs font-medium text-tinta mb-1">
+                  CVV
+                </label>
+                <input
+                  id="cvvCartao"
+                  type="text"
+                  placeholder="123"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-linha bg-[#080808] text-sm text-tinta focus:border-white focus:outline-none"
+                />
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            id="btnConfirmarSimulacao"
+            class="w-full py-3.5 px-6 rounded-xl bg-white hover:bg-[#e5e5e5] text-[#080808] font-semibold text-sm sm:text-base shadow-cartao transition-colors cursor-pointer"
+          >
+            Ir para o pagamento no Mercado Pago (R$ 60,00)
+          </button>
+        </form>
+      </div>
+
+      <!-- Tela de Confirmação após simular -->
+      <div id="etapaConfirmacaoCheckout" class="hidden text-center py-4 space-y-4">
+        <div class="w-12 h-12 rounded-full bg-areia text-tinta border border-linha flex items-center justify-center text-xl font-bold mx-auto">
+          ✓
+        </div>
+        <h3 class="text-2xl font-semibold text-tinta">
+          Redirecionando para o Mercado Pago
+        </h3>
+        <p id="mensagemConfirmacaoDetalhe" class="text-sm sm:text-base text-carvao leading-relaxed">
+          Seu acesso ao checkout de R$ 60,00 foi aberto. Assim que o pagamento for realizado, você receberá o kit em PDF.
+        </p>
+        <p class="text-xs text-grafite">
+          Caso o pop-up tenha sido bloqueado, use o link direto: https://mpago.la/33Bd3P1
+        </p>
+        <button
+          type="button"
+          onclick="fecharModalCheckout()"
+          class="mt-2 px-6 py-3 rounded-xl border border-linha bg-areia hover:bg-[#262626] text-tinta text-sm font-medium transition-colors cursor-pointer"
+        >
+          Voltar à página
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 3. LINK DIRETO DO MERCADO PAGO (R$ 60,00) & ENTREGA EM PDF
+    // =========================================================================
+    const MERCADO_PAGO_URL = 'https://mpago.la/33Bd3P1';
+    const vendasRange = document.getElementById('vendasSemanaRange');
+    const vendasDisplay = document.getElementById('vendasSemanaDisplay');
+    const ticketInput = document.getElementById('ticketMedioInput');
+    const potencialDisplay = document.getElementById('potencialMensalValor');
+    const detalheSimulacao = document.getElementById('resumoSimulacaoDetalhe');
+    const btnMenos = document.getElementById('btnMenosVendas');
+    const btnMais = document.getElementById('btnMaisVendas');
+
+    function formatarMoedaSemCentavos(valor) {
+      return new Intl.NumberFormat('pt-BR', {
+        style: 'currency',
+        currency: 'BRL',
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0,
+      }).format(valor);
+    }
+
+    function atualizarSimulador() {
+      let vendas = parseInt(vendasRange.value, 10);
+      if (isNaN(vendas) || vendas < 1) vendas = 1;
+      if (vendas > 30) vendas = 30;
+
+      let ticket = parseFloat(ticketInput.value);
+      if (isNaN(ticket) || ticket < 0) ticket = 0;
+
+      const totalMensal = vendas * ticket * 4;
+      const palavraVenda = vendas === 1 ? 'venda' : 'vendas';
+
+      vendasRange.value = vendas;
+      vendasDisplay.textContent = `${vendas} ${palavraVenda}/semana`;
+      potencialDisplay.textContent = formatarMoedaSemCentavos(totalMensal);
+      detalheSimulacao.textContent = `${vendas} ${palavraVenda} por semana × ${formatarMoedaSemCentavos(ticket)} de ticket médio × 4 semanas.`;
+    }
+
+    vendasRange.addEventListener('input', atualizarSimulador);
+    ticketInput.addEventListener('input', atualizarSimulador);
+
+    btnMenos.addEventListener('click', () => {
+      const atual = parseInt(vendasRange.value, 10) || 5;
+      if (atual > 1) {
+        vendasRange.value = atual - 1;
+        atualizarSimulador();
+      }
+    });
+
+    btnMais.addEventListener('click', () => {
+      const atual = parseInt(vendasRange.value, 10) || 5;
+      if (atual < 30) {
+        vendasRange.value = atual + 1;
+        atualizarSimulador();
+      }
+    });
+
+    // Inicializa com 5 vendas/semana e ticket de R$ 67 -> R$ 1.340
+    atualizarSimulador();
+
+    // =========================================================================
+    // 2. ACORDEÃO DE PERGUNTAS FREQUENTES (− / +)
+    // =========================================================================
+    function alternarFaq(botao) {
+      const item = botao.closest('.faq-item');
+      const estaAberto = item.getAttribute('data-open') === 'true';
+      const icone = botao.querySelector('.faq-icone');
+
+      if (estaAberto) {
+        item.setAttribute('data-open', 'false');
+        botao.setAttribute('aria-expanded', 'false');
+        icone.textContent = '+';
+      } else {
+        item.setAttribute('data-open', 'true');
+        botao.setAttribute('aria-expanded', 'true');
+        icone.textContent = '−';
+      }
+    }
+
+    // =========================================================================
+    // 3. MODAL DE SIMULAÇÃO DE CHECKOUT (PIX OU CARTÃO)
+    // =========================================================================
+    const modal = document.getElementById('modalCheckout');
+    const fecharModalBtn = document.getElementById('fecharModalBtn');
+    const modalPrecoValor = document.getElementById('modalPrecoValor');
+    const metodoPixBtn = document.getElementById('metodoPixBtn');
+    const metodoCartaoBtn = document.getElementById('metodoCartaoBtn');
+    const painelPix = document.getElementById('painelPix');
+    const painelCartao = document.getElementById('painelCartao');
+    const btnConfirmarSimulacao = document.getElementById('btnConfirmarSimulacao');
+    const etapaFormulario = document.getElementById('etapaFormularioCheckout');
+    const etapaConfirmacao = document.getElementById('etapaConfirmacaoCheckout');
+    const formCheckout = document.getElementById('formCheckoutSimulado');
+    const mensagemConfirmacaoDetalhe = document.getElementById('mensagemConfirmacaoDetalhe');
+
+    let metodoAtual = 'pix';
+    let precoSelecionadoAtual = 'R$ 60,00';
+
+    function selecionarMetodoPagamento(metodo) {
+      metodoAtual = metodo;
+
+      if (metodo === 'pix') {
+        metodoPixBtn.className =
+          'py-3 px-4 rounded-xl border border-white bg-white/10 text-tinta text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer';
+        metodoCartaoBtn.className =
+          'py-3 px-4 rounded-xl border border-linha bg-areia text-carvao text-sm font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer';
+        painelPix.classList.remove('hidden');
+        painelCartao.classList.add('hidden');
+        btnConfirmarSimulacao.textContent = 'Ir para o pagamento via Pix (R$ 60,00)';
+      } else {
+        metodoCartaoBtn.className =
+          'py-3 px-4 rounded-xl border border-white bg-white/10 text-tinta text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer';
+        metodoPixBtn.className =
+          'py-3 px-4 rounded-xl border border-linha bg-areia text-carvao text-sm font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer';
+        painelCartao.classList.remove('hidden');
+        painelPix.classList.add('hidden');
+        btnConfirmarSimulacao.textContent = 'Ir para o pagamento no cartão (R$ 60,00)';
+      }
+    }
+
+    function abrirModalCheckout(precoTexto) {
+      precoSelecionadoAtual = precoTexto || 'R$ 60,00';
+      modalPrecoValor.textContent = precoSelecionadoAtual;
+
+      etapaConfirmacao.classList.add('hidden');
+      etapaFormulario.classList.remove('hidden');
+      selecionarMetodoPagamento('pix');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function fecharModalCheckout() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    fecharModalBtn.addEventListener('click', fecharModalCheckout);
+
+    modal.addEventListener('click', (evento) => {
+      if (evento.target === modal) {
+        fecharModalCheckout();
+      }
+    });
+
+    document.addEventListener('keydown', (evento) => {
+      if (evento.key === 'Escape' && !modal.classList.contains('hidden')) {
+        fecharModalCheckout();
+      }
+    });
+
+    function copiarChavePix() {
+      const chave = document.getElementById('chavePixSimulada').textContent;
+      const feedback = document.getElementById('feedbackCopiaPix');
+
+      // Usa execCommand por compatibilidade em ambientes com iFrame
+      const tempInput = document.createElement('textarea');
+      tempInput.value = chave;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        feedback.classList.remove('hidden');
+      } catch (err) {
+        feedback.textContent = 'Selecione e copie o código acima.';
+        feedback.classList.remove('hidden');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    formCheckout.addEventListener('submit', (evento) => {
+      evento.preventDefault();
+      const nome = document.getElementById('nomeComprador').value.trim() || 'Artista';
+      const email = document.getElementById('emailComprador').value.trim();
+      const viaTexto = metodoAtual === 'pix' ? 'Pix' : 'Cartão';
+
+      window.open(MERCADO_PAGO_URL, '_blank', 'noopener,noreferrer');
+
+      mensagemConfirmacaoDetalhe.textContent = `Obrigado, ${nome}. Abrimos o checkout do Mercado Pago (${precoSelecionadoAtual} via ${viaTexto}). Assim que o pagamento for realizado, a entrega do seu kit em PDF será liberada (referência: ${email}).`;
+      etapaFormulario.classList.add('hidden');
+      etapaConfirmacao.classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>
